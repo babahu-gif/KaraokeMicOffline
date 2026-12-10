@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22.1)
 project("karaokemic")
 
-find_package(oboe REQUIRED CONFIG)
+find_package(oboe REQUIRED)
 
 add_library(
     karaokemic
