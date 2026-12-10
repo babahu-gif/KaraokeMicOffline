@@ -35,7 +35,7 @@ jobs:
             if ! command -v gradle >/dev/null 2>&1; then
               sudo apt-get update -qq && sudo apt-get install -y -qq gradle
             fi
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
+            gradle wrapper --gradle-version 8.9 --distribution-type bin
           fi
           chmod +x gradlew
 
