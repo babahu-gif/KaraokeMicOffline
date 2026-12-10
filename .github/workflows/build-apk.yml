@@ -29,8 +29,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Beri izin eksekusi gradlew
-        run: chmod +x gradlew
+      - name: Siapkan Gradle Wrapper jika belum ada
+        run: |
+          if [ ! -f ./gradlew ]; then
+            if ! command -v gradle >/dev/null 2>&1; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq gradle
+            fi
+            gradle wrapper --gradle-version 8.7 --distribution-type bin
+          fi
+          chmod +x gradlew
 
       - name: Terima lisensi SDK & Build APK Debug
         run: |
